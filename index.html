@@ -1,0 +1,415 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriveNow | Car Rental</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVIGATION BAR -->
+<header class="navbar">
+    <a href="#" class="logo">DriveNow<span>.</span></a>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#cars">Our Cars</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <a href="#cars" class="nav-btn">Get Started</a>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero">
+
+    <div class="hero-content">
+        <p class="tagline">DRIVE YOUR JOURNEY</p>
+
+        <h1>Find Your Perfect<br>Rental Car</h1>
+
+        <p class="hero-description">
+            Discover our collection of premium cars
+            and enjoy every journey with comfort and style.
+        </p>
+
+        <a href="#cars" class="hero-btn">Explore Cars</a>
+
+        <div class="hero-stats">
+            <div>
+                <strong>22+</strong>
+                <span>Available Cars</span>
+            </div>
+
+            <div>
+                <strong>24/7</strong>
+                <span>Customer Support</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-image-box">
+        <img src="images/chevrolet.jpg"
+             alt="Chevrolet Car"
+             class="hero-image">
+
+        <div class="image-label">
+            <span>Premium Collection</span>
+            <strong>Drive Your Dreams</strong>
+        </div>
+    </div>
+
+</section>
+
+<!-- CARS SECTION -->
+<section class="cars-section" id="cars">
+
+    <div class="section-heading">
+        <p class="section-tag">OUR COLLECTION</p>
+        <h2>Explore Our Cars</h2>
+        <span>Choose the perfect car for your next journey.</span>
+    </div>
+
+    <!-- CAR FILTER -->
+    <div class="filter-section">
+
+        <h3>Browse Cars</h3>
+
+        <div class="filter-buttons">
+
+            <button class="filter-btn active" data-filter="all">
+                All Cars
+            </button>
+
+            <button class="filter-btn" data-filter="available">
+                Available Cars
+            </button>
+
+            <button class="filter-btn" data-filter="unavailable">
+                Not Available
+            </button>
+
+        </div>
+
+        <p class="cars-count" id="carsCount">
+            Showing 22 cars
+        </p>
+
+    </div>
+
+    <!-- CARS LIST -->
+    <div class="cars-grid" id="carsGrid">
+
+        <!-- 1 -->
+        <div class="car-card" data-status="available">
+            <img src="images/bmw.jpg" alt="BMW 5 Series">
+            <div class="car-info">
+                <span class="status available">Available</span>
+                <h3>BMW 5 Series</h3>
+                <p>Luxury Sedan · Automatic</p>
+                <strong>$120 / Day</strong>
+                <button class="rent-btn">Rent Now</button>
+            </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="car-card" data-status="available">
+            <img src="images/mercedes.jpg" alt="Mercedes C-Class">
+            <div class="car-info">
+                <span class="status available">Available</span>
+                <h3>Mercedes C-Class</h3>
+                <p>Luxury Sedan · Automatic</p>
+                <strong>$130 / Day</strong>
+                <button class="rent-btn">Rent Now</button>
+            </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="car-card" data-status="unavailable">
+            <img src="images/audi.jpg" alt="Audi A6">
+            <div class="car-info">
+                <span class="status unavailable">Not Available</span>
+                <h3>Audi A6</h3>
+                <p>Luxury Sedan · Automatic</p>
+                <strong>$115 / Day</strong>
+                <button class="rent-btn" disabled>Unavailable</button>
+            </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="car-card" data-status="available">
+            <img src="images/toyota.jpg" alt="Toyota Camry">
+            <div class="car-info">
+                <span class="status available">Available</span>
+                <h3>Toyota Camry</h3>
+                <p>Sedan · Automatic</p>
+                <strong>$75 / Day</strong>
+                <button class="rent-btn">Rent Now</button>
+            </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="car-card" data-status="available">
+            <img src="images/hyundai.jpg" alt="Hyundai Elantra">
+            <div class="car-info">
+                <span class="status available">Available</span>
+                <h3>Hyundai Elantra</h3>
+                <p>Sedan · Automatic</p>
+                <strong>$60 / Day</strong>
+                <button class="rent-btn">Rent Now</button>
+            </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="car-card" data-status="unavailable">
+            <img src="images/kia.jpg" alt="Kia Sportage">
+            <div class="car-info">
+                <span class="status unavailable">Not Available</span>
+                <h3>Kia Sportage</h3>
+                <p>SUV · Automatic</p>
+                <strong>$85 / Day</strong>
+                <button class="rent-btn" disabled>Unavailable</button>
+            </div>
+        </div>
+
+        <!-- 7 -->
+        <div class="car-card" data-status="available">
+            <img src="images/nissan.jpg" alt="Nissan Sunny">
+            <div class="car-info">
+                <span class="status available">Available</span>
+                <h3>Nissan Sunny</h3>
+                <p>Sedan · Automatic</p>
+                <strong>$45 / Day</strong>
+                <button class="rent-btn">Rent Now</button>
+            </div>
+        </div>
+
+        <!-- 8 -->
+        <div class="car-card" data-status="available">
+            <img src="images/jeep.jpg" alt="Jeep Wrangler">
+            <div class="car-info">
+                <span class="status available">Available</span>
+                <h3>Jeep Wrangler</h3>
+                <p>Off-Road SUV · Automatic</p>
+                <strong>$140 / Day</strong>
+                <button class="rent-btn">Rent Now</button>
+            </div>
+        </div>
+
+        <!-- 9 -->
+        <div class="car-card" data-status="unavailable">
+            <img src="images/range-rover.jpg" alt="Range Rover Sport">
+            <div class="car-info">
+                <span class="status unavailable">Not Available</span>
+                <h3>Range Rover Sport</h3>
+                <p>Luxury SUV · Automatic</p>
+                <strong>$180 / Day</strong>
+                <button class="rent-btn" disabled>Unavailable</button>
+            </div>
+        </div>
+
+        <!-- 10 -->
+        <div class="car-card" data-status="available">
+            <img src="images/porsche.jpg" alt="Porsche 911">
+            <div class="car-info">
+                <span class="status available">Available</span>
+                <h3>Porsche 911</h3>
+                <p>Sports Car · Automatic</p>
+                <strong>$250 / Day</strong>
+                <button class="rent-btn">Rent Now</button>
+            </div>
+        </div>
+
+        <!-- 11 -->
+        <div class="car-card" data-status="available">
+            <img src="images/tesla.jpg" alt="Tesla Model 3">
+            <div class="car-info">
+                <span class="status available">Available</span>
+                <h3>Tesla Model 3</h3>
+                <p>Electric Sedan · Automatic</p>
+                <strong>$110 / Day</strong>
+                <button class="rent-btn">Rent Now</button>
+            </div>
+        </div>
+
+        <!-- 12 -->
+        <div class="car-card" data-status="available">
+            <img src="images/volkswagen.jpg" alt="Volkswagen Golf">
+            <div class="car-info">
+                <span class="status available">Available</span>
+                <h3>Volkswagen Golf</h3>
+                <p>Hatchback · Automatic</p>
+                <strong>$65 / Day</strong>
+                <button class="rent-btn">Rent Now</button>
+            </div>
+        </div>
+
+        <!-- 13 -->
+        <div class="car-card" data-status="unavailable">
+            <img src="images/honda.jpg" alt="Honda Civic">
+            <div class="car-info">
+                <span class="status unavailable">Not Available</span>
+                <h3>Honda Civic</h3>
+                <p>Sedan · Automatic</p>
+                <strong>$70 / Day</strong>
+                <button class="rent-btn" disabled>Unavailable</button>
+            </div>
+        </div>
+
+        <!-- 14 -->
+        <div class="car-card" data-status="available">
+            <img src="images/mazda.jpg" alt="Mazda CX-5">
+            <div class="car-info">
+                <span class="status available">Available</span>
+                <h3>Mazda CX-5</h3>
+                <p>SUV · Automatic</p>
+                <strong>$90 / Day</strong>
+                <button class="rent-btn">Rent Now</button>
+            </div>
+        </div>
+
+        <!-- 15 -->
+        <div class="car-card" data-status="available">
+            <img src="images/ford.jpg" alt="Ford Mustang">
+            <div class="car-info">
+                <span class="status available">Available</span>
+                <h3>Ford Mustang</h3>
+                <p>Sports Car · Automatic</p>
+                <strong>$160 / Day</strong>
+                <button class="rent-btn">Rent Now</button>
+            </div>
+        </div>
+
+        <!-- 16 -->
+        <div class="car-card" data-status="unavailable">
+            <img src="images/chevrolet.jpg" alt="Chevrolet Camaro">
+            <div class="car-info">
+                <span class="status unavailable">Not Available</span>
+                <h3>Chevrolet Camaro</h3>
+                <p>Sports Car · Automatic</p>
+                <strong>$150 / Day</strong>
+                <button class="rent-btn" disabled>Unavailable</button>
+            </div>
+        </div>
+
+        <!-- 17 -->
+        <div class="car-card" data-status="available">
+            <img src="images/lexus.jpg" alt="Lexus ES">
+            <div class="car-info">
+                <span class="status available">Available</span>
+                <h3>Lexus ES</h3>
+                <p>Luxury Sedan · Automatic</p>
+                <strong>$125 / Day</strong>
+                <button class="rent-btn">Rent Now</button>
+            </div>
+        </div>
+
+        <!-- 18 -->
+        <div class="car-card" data-status="available">
+            <img src="images/skoda.jpg" alt="Skoda Octavia">
+            <div class="car-info">
+                <span class="status available">Available</span>
+                <h3>Skoda Octavia</h3>
+                <p>Sedan · Automatic</p>
+                <strong>$68 / Day</strong>
+                <button class="rent-btn">Rent Now</button>
+            </div>
+        </div>
+
+        <!-- 19 -->
+        <div class="car-card" data-status="available">
+            <img src="images/mitsubishi.jpg" alt="Mitsubishi Outlander">
+            <div class="car-info">
+                <span class="status available">Available</span>
+                <h3>Mitsubishi Outlander</h3>
+                <p>SUV · Automatic</p>
+                <strong>$88 / Day</strong>
+                <button class="rent-btn">Rent Now</button>
+            </div>
+        </div>
+
+        <!-- 20 -->
+        <div class="car-card" data-status="unavailable">
+            <img src="images/volvo.jpg" alt="Volvo XC60">
+            <div class="car-info">
+                <span class="status unavailable">Not Available</span>
+                <h3>Volvo XC60</h3>
+                <p>Luxury SUV · Automatic</p>
+                <strong>$135 / Day</strong>
+                <button class="rent-btn" disabled>Unavailable</button>
+            </div>
+        </div>
+
+        <!-- 21 -->
+        <div class="car-card" data-status="available">
+            <img src="images/peugeot.jpg" alt="Peugeot 3008">
+            <div class="car-info">
+                <span class="status available">Available</span>
+                <h3>Peugeot 3008</h3>
+                <p>SUV · Automatic</p>
+                <strong>$82 / Day</strong>
+                <button class="rent-btn">Rent Now</button>
+            </div>
+        </div>
+
+        <!-- 22 -->
+        <div class="car-card" data-status="unavailable">
+            <img src="images/suzuki.jpg" alt="Suzuki Swift">
+            <div class="car-info">
+                <span class="status unavailable">Not Available</span>
+                <h3>Suzuki Swift</h3>
+                <p>Hatchback · Automatic</p>
+                <strong>$50 / Day</strong>
+                <button class="rent-btn" disabled>Unavailable</button>
+            </div>
+        </div>
+
+    </div>
+
+    <p class="empty-message" id="emptyMessage" hidden>
+        No cars found.
+    </p>
+
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="about" id="about">
+
+    <div class="about-content">
+        <p class="section-tag">WHO WE ARE</p>
+
+        <h2>About DriveNow</h2>
+
+        <p>
+            We make renting a car simple, comfortable and convenient.
+            Our collection offers different cars to suit your needs
+            and make every journey special.
+        </p>
+
+        <a href="#cars" class="about-btn">
+            Discover Our Cars
+        </a>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+
+    <h2>DriveNow<span>.</span></h2>
+
+    <p>Your journey starts here.</p>
+
+    <p>© 2026 DriveNow. All Rights Reserved.</p>
+
+</footer>
+
+<!-- JAVASCRIPT CONNECTION -->
+<script src="script.js"></script>
+
+</body>
+</html>

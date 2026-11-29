@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriveNow | Car Details</title>
+    <link rel="stylesheet" href="car-details.css">
+    <script src="car-details.js" defer></script>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="../index.html" class="logo">Drive<span>Now</span></a>
+        <a href="../index.html" class="back-link">← Back to Browse Cars</a>
+    </header>
+
+    <main class="container">
+
+        <section class="page-heading">
+            <p class="eyebrow">OUR COLLECTION</p>
+            <h1>Explore Our <span>Cars</span></h1>
+            <p>Find your perfect ride and explore all its details.</p>
+        </section>
+
+        <section class="filter-section">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All Cars</button>
+                <button class="filter-btn" data-filter="available">Available</button>
+                <button class="filter-btn" data-filter="unavailable">Not Available</button>
+            </div>
+
+            <p id="carsCount">Loading cars...</p>
+        </section>
+
+        <section id="carsGrid" class="cars-grid">
+            <!-- Cars will be displayed here using JavaScript -->
+        </section>
+
+        <section id="carDetails" class="details-section" hidden>
+            <!-- Selected car details will appear here -->
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 DriveNow. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
