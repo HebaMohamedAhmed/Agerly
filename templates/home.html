@@ -1,0 +1,274 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Agerly | Car Rentals Made Easy</title>
+
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+</head>
+
+<body>
+
+    {% include 'navbar.html' %}
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <p class="subtitle">YOUR JOURNEY STARTS HERE</p>
+
+            <h1>
+                Find your perfect car.
+                <span>Rent it your way.</span>
+            </h1>
+
+            <p class="hero-description">
+                Discover cars that fit your needs, choose your
+                rental dates, and enjoy a simple booking experience
+                with Agerly.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="/cars/" class="primary-button">
+                    Explore Cars
+                </a>
+
+                <a href="#features" class="secondary-button">
+                    Discover Agerly
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=85"
+                alt="Modern car available for rental"
+            >
+
+        </div>
+
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+
+    <section class="how-it-works">
+
+        <div class="section-heading">
+
+            <p class="subtitle">SIMPLE AND CONVENIENT</p>
+
+            <h2>Rent a car in three simple steps.</h2>
+
+        </div>
+
+        <div class="steps-container">
+
+            <div class="step-card">
+
+                <div class="step-number">01</div>
+
+                <h3>Choose Your Car</h3>
+
+                <p>
+                    Browse our collection and select the car
+                    that suits your needs.
+                </p>
+
+            </div>
+
+            <div class="step-card">
+
+                <div class="step-number">02</div>
+
+                <h3>Select Your Dates</h3>
+
+                <p>
+                    Choose your pickup and return dates
+                    and check the car's availability.
+                </p>
+
+            </div>
+
+            <div class="step-card">
+
+                <div class="step-number">03</div>
+
+                <h3>Confirm Your Booking</h3>
+
+                <p>
+                    Review your rental duration and total
+                    price, then confirm your booking.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MVP FEATURES -->
+
+    <section class="features" id="features">
+
+        <div class="section-heading">
+
+            <p class="subtitle">WHAT AGERLY OFFERS</p>
+
+            <h2>Everything you need for your next rental.</h2>
+
+            <p>
+                Explore our features and enjoy a simpler
+                car rental experience.
+            </p>
+
+        </div>
+
+        <div class="feature-container">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">🚘</div>
+
+                <h3>1. Browse Cars</h3>
+
+                <ul>
+                    <li>Display available rental cars.</li>
+                    <li>Show car images, names, models, and prices.</li>
+                    <li>Explore the available car collection.</li>
+                </ul>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">🔍</div>
+
+                <h3>2. Car Details</h3>
+
+                <ul>
+                    <li>View detailed car information.</li>
+                    <li>Display brand, year, mileage, and specifications.</li>
+                    <li>Show hourly and daily rental prices.</li>
+                    <li>Check car availability.</li>
+                </ul>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">🔐</div>
+
+                <h3>3. User Authentication</h3>
+
+                <ul>
+                    <li>Create a new account.</li>
+                    <li>Log in securely.</li>
+                    <li>Log out of your account.</li>
+                </ul>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">📋</div>
+
+                <h3>4. Basic Inventory Management</h3>
+
+                <ul>
+                    <li>Add a car.</li>
+                    <li>Update car information and prices.</li>
+                    <li>Delete a car.</li>
+                    <li>Manage car availability.</li>
+                </ul>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">📅</div>
+
+                <h3>5. Book a Car</h3>
+
+                <ul>
+                    <li>Select pickup and return dates.</li>
+                    <li>Choose rental duration.</li>
+                    <li>Check availability for selected dates.</li>
+                    <li>Calculate hourly/daily rental costs.</li>
+                    <li>Confirm your booking.</li>
+                </ul>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">📦</div>
+
+                <h3>6. My Bookings</h3>
+
+                <ul>
+                    <li>View upcoming and previous bookings.</li>
+                    <li>See rental dates and selected cars.</li>
+                    <li>View total rental costs.</li>
+                    <li>Check booking status.</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CALL TO ACTION -->
+
+    <section class="cta">
+
+        <h2>Ready for your next journey?</h2>
+
+        <p>
+            Find the right car and book it for the dates
+            that work for you.
+        </p>
+
+        <a href="/cars/" class="primary-button">
+            Browse Available Cars
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <a href="/" class="footer-logo">Agerly.</a>
+
+        <p>Making every journey easier.</p>
+
+        <p class="copyright">
+            © 2026 Agerly. All rights reserved.
+        </p>
+
+    </footer>
+
+</body>
+</html>
