@@ -1,0 +1,78 @@
+{% load static %}
+{% include 'navbar.html' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register | Agerly</title>
+
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+</head>
+
+<body>
+
+<div class="auth-container">
+
+    <div class="brand">
+        Agerly<span>.</span>
+    </div>
+
+    <div class="auth-card">
+
+        <h1>Create Account</h1>
+
+        <p class="subtitle">
+            Join Agerly and find your next car.
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {% for field in form %}
+
+                <div class="form-group">
+
+                    <label>{{ field.label }}</label>
+
+                    {{ field }}
+
+                    {% for error in field.errors %}
+                        <small class="field-error">
+                            {{ error }}
+                        </small>
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+            {% if form.non_field_errors %}
+                <div class="error-message">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <button type="submit" class="main-button">
+                Create Account
+            </button>
+
+        </form>
+
+        <p class="switch-page">
+            Already have an account?
+            <a href="{% url 'login' %}">Login</a>
+        </p>
+
+    </div>
+
+    <p class="footer-text">
+        Your next journey starts here.
+    </p>
+
+</div>
+
+</body>
+</html>

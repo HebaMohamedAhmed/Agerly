@@ -1,0 +1,138 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f7f6fa;
+    color: #252044;
+}
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+}
+
+.brand {
+    font-size: 32px;
+    font-weight: bold;
+    color: #27205e;
+    margin-bottom: 25px;
+}
+
+.brand span {
+    color: #6651c8;
+}
+
+.auth-card {
+    background: white;
+    width: 100%;
+    max-width: 420px;
+    padding: 35px;
+    border-radius: 22px;
+    box-shadow: 0 8px 30px rgba(40, 30, 90, 0.06);
+}
+
+.auth-card h1 {
+    font-size: 25px;
+    color: #29215e;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #88849a;
+    font-size: 14px;
+    margin-bottom: 28px;
+    line-height: 1.6;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 9px;
+    color: #39345b;
+}
+
+.input-field {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #dedbe9;
+    border-radius: 12px;
+    outline: none;
+    font-size: 14px;
+    background: #fff;
+}
+
+.input-field:focus {
+    border-color: #5540b5;
+    box-shadow: 0 0 0 3px rgba(85, 64, 181, 0.08);
+}
+
+.main-button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: #38268c;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.main-button:hover {
+    background: #5140aa;
+}
+
+.switch-page {
+    text-align: center;
+    font-size: 14px;
+    color: #858195;
+    margin-top: 25px;
+}
+
+.switch-page a {
+    color: #4834a1;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.switch-page a:hover {
+    text-decoration: underline;
+}
+
+.footer-text {
+    margin-top: 25px;
+    color: #9995a8;
+    font-size: 13px;
+}
+
+.field-error,
+.error-message {
+    color: #c0394a;
+    font-size: 12px;
+    display: block;
+    margin-top: 6px;
+}
+
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 25px 20px;
+    }
+
+    .brand {
+        font-size: 28px;
+    }
+}
