@@ -105,4 +105,3 @@ filterButtons.forEach(function(button) {
 // =========================
 
 filterCars("all");
-
