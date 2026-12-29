@@ -1,0 +1,68 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriveNow | Booking</title>
+    <link rel="stylesheet" href="Booking.css">
+    <script src="Booking.js" defer></script>
+</head>
+<body>
+
+<header class="navbar">
+    <a href="../Index/index.html" class="logo">Drive<span>Now</span></a>
+    <a href="../Index/index.html" class="back-link">Back to Home</a>
+</header>
+
+<main class="container">
+
+    <div class="page-heading">
+        <p class="eyebrow">DRIVENOW RENTAL</p>
+        <h1>Book Your <span>Car</span></h1>
+        <p>Select your pickup and return dates.</p>
+    </div>
+
+    <section class="booking-card">
+
+        <h2>Booking Information</h2>
+
+        <label for="carName">Selected Car</label>
+        <input type="text" id="carName" readonly>
+
+        <label for="pricePerDay">Price Per Day ($)</label>
+        <input type="number" id="pricePerDay" readonly>
+
+        <label for="pickupDate">Pickup Date</label>
+        <input type="date" id="pickupDate" required>
+
+        <label for="returnDate">Return Date</label>
+        <input type="date" id="returnDate" required>
+
+        <div class="summary">
+            <div>
+                <span>Rental Days</span>
+                <strong id="rentalDays">0</strong>
+            </div>
+
+            <div>
+                <span>Total Price</span>
+                <strong>$<span id="totalPrice">0</span></strong>
+            </div>
+        </div>
+
+        <p id="message"></p>
+
+        <button id="confirmBooking">Continue to Payment</button>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 DriveNow. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

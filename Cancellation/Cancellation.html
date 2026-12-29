@@ -1,0 +1,70 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriveNow | Cancellation</title>
+    <link rel="stylesheet" href="Cancellation.css">
+    <script src="Cancellation.js" defer></script>
+</head>
+<body>
+
+<header class="navbar">
+    <a href="../Index/index.html" class="logo">Drive<span>Now</span></a>
+</header>
+
+<main class="container">
+
+    <div class="page-heading">
+        <p class="eyebrow">DRIVENOW RENTAL</p>
+        <h1>Booking <span>Cancellation</span></h1>
+        <p>You can request cancellation within one hour after your booking is confirmed.</p>
+    </div>
+
+    <section class="cancel-card">
+
+        <h2>Booking Information</h2>
+
+        <div class="info-row">
+            <span>Car</span>
+            <strong id="carName">-</strong>
+        </div>
+
+        <div class="info-row">
+            <span>Pickup Date</span>
+            <strong id="pickupDate">-</strong>
+        </div>
+
+        <div class="info-row">
+            <span>Return Date</span>
+            <strong id="returnDate">-</strong>
+        </div>
+
+        <div class="info-row">
+            <span>Total Price</span>
+            <strong>$<span id="totalPrice">0</span></strong>
+        </div>
+
+        <div class="info-row">
+            <span>Status</span>
+            <strong id="status">-</strong>
+        </div>
+
+        <button id="cancelButton">Cancel Booking</button>
+
+        <p id="message"></p>
+
+        <a href="../Index/index.html">Back to Home</a>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 DriveNow. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
