@@ -1,0 +1,81 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriveNow | Payment</title>
+    <link rel="stylesheet" href="Payment.css">
+    <script src="Payment.js" defer></script>
+</head>
+<body>
+
+<header class="navbar">
+    <a href="../Index/index.html" class="logo">Drive<span>Now</span></a>
+</header>
+
+<main class="container">
+
+    <div class="page-heading">
+        <p class="eyebrow">DRIVENOW RENTAL</p>
+        <h1>Complete Your <span>Payment</span></h1>
+        <p>Review your booking and select a payment method.</p>
+    </div>
+
+    <section class="payment-card">
+
+        <h2>Booking Summary</h2>
+
+        <div class="summary-row">
+            <span>Car</span>
+            <strong id="carName">-</strong>
+        </div>
+
+        <div class="summary-row">
+            <span>Pickup Date</span>
+            <strong id="pickupDate">-</strong>
+        </div>
+
+        <div class="summary-row">
+            <span>Return Date</span>
+            <strong id="returnDate">-</strong>
+        </div>
+
+        <div class="summary-row">
+            <span>Rental Days</span>
+            <strong id="rentalDays">-</strong>
+        </div>
+
+        <div class="total">
+            Total: $<span id="totalPrice">0</span>
+        </div>
+
+        <h3>Payment Method</h3>
+
+        <label class="payment-option">
+            <input type="radio" name="payment" value="Cash on Delivery" checked>
+            Cash on Delivery
+        </label>
+
+        <label class="payment-option">
+            <input type="radio" name="payment" value="Credit/Debit Card">
+            Credit / Debit Card
+        </label>
+
+        <p id="message"></p>
+
+        <button id="payButton">Confirm Payment Method</button>
+
+        <a href="../Index/index.html" class="back-link">Back to Home</a>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 DriveNow. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
