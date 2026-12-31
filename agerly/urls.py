@@ -14,27 +14,12 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+from django.conf import settings
 from django.contrib import admin
-from django.urls import path, include
-
-
-urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('accounts/', include('accounts.urls')),
-]
-
-
-# urlpatterns = [
-#     path('admin/', admin.site.urls),
-#     path('accounts/', include('accounts.urls')),
-# ]
-
-
-from django.contrib import admin
-from django.urls import path, include
-from django.http import HttpResponse
 from django.shortcuts import render
-
+from django.urls import include, path, re_path
+from django.views.generic import RedirectView
+from django.views.static import serve
 
 
 def home(request):
@@ -45,4 +30,19 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('accounts/', include('accounts.urls')),
     path('', home, name='home'),
+
+    # The car catalogue pages. Only these files and folders are public.
+    path('cars/', RedirectView.as_view(url='/index.html#cars')),
+    re_path(
+        r'^(?P<path>index\.html|style\.css|script\.js)$',
+        serve, {'document_root': settings.BASE_DIR},
+    ),
+    re_path(
+        r'^images/(?P<path>.*)$',
+        serve, {'document_root': settings.BASE_DIR / 'images'},
+    ),
+    re_path(
+        r'^CarDetails_/(?P<path>.*)$',
+        serve, {'document_root': settings.BASE_DIR / 'CarDetails_'},
+    ),
 ]
