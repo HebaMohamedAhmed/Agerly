@@ -1,115 +1,146 @@
-# DriveNow – Car Rental Website
+# Agerly – Car Rental System
 
 ## 1. Project Overview
 
-DriveNow is a car rental website that helps users browse cars and go through the car rental process.
+Agerly is a car rental web application developed as an academic team project.
 
-The website allows users to view available cars, check car details, make bookings, and manage their bookings.
+The project aims to provide a web interface for browsing cars, viewing car details, and accessing car rental-related pages.
 
-This project was developed as a team project, where each team member worked on different parts of the application.
+It was developed to practice frontend and backend web development, version control, teamwork, and software project management.
 
-## 2. Project Features
+## 2. Main Features
 
-### 2.1 Home Page
-The Home Page is the main page of the website. It introduces DriveNow and allows users to start browsing the available cars.
+The project includes the following pages and interfaces:
 
-### 2.2 Car Details Page
-This page displays information about the selected car, helping users view its details before making a booking.
+- **Home Page:** Displays the car rental application and available cars.
+- **Car Details:** Displays information about selected cars.
+- **User Authentication:** Authentication module.
+- **Booking:** Booking page interface.
+- **Payment:** Payment interface.
+- **Cancellation:** Booking cancellation page interface.
 
-### 2.3 Booking Page
-The Booking Page allows users to enter their booking information and continue with the booking process.
+*Note: The Payment section is an interface and does not represent a confirmed integration with a real payment gateway.*
 
-### 2.4 Payment Page
-The Payment Page displays the payment information and allows the user to confirm the booking process.
+## 3. Technologies Used
 
-### 2.5 Cancellation Page
-The Cancellation Page is used to handle the booking cancellation process.
-
-### 2.6 Authentication
-The Authentication part was implemented by a team member.
-
-It includes:
-
-- **Register:** Allows a new user to create an account.
-- **Login:** Allows an existing user to log in to the application.
-
-## 3. Programming Languages and Technologies Used
-
-### Programming Languages
-
-- **HTML:** Used to build the structure of the website pages, such as Home, Car Details, Booking, Payment, and Cancellation.
-- **CSS:** Used to design and style the website pages, including colors, fonts, layouts, and page elements.
-- **JavaScript:** Used to add interaction and functionality to the website, such as handling button clicks and page navigation.
-- **Python:** Used in the backend part of the project.
-
-### Framework
-
-- **Django:** A Python framework used to build and organize the backend of the application.
-
-### Tools
-
-- **Visual Studio Code:** Used to write and edit the project code.
-- **Git:** Used to track code changes and manage different versions of the project.
-- **GitHub:** Used to store the project files and collaborate with team members.
-- **GitHub Actions:** Used for the project's CI/CD workflow.
+- **Frontend:** HTML, CSS, JavaScript.
+- **Backend:** Python, Django.
+- **Version Control:** Git and GitHub.
+- **Continuous Integration:** GitHub Actions.
+- **Deployment:** Railway (deployment link to be added after successful deployment).
 
 ## 4. Project Structure
 
-The project is organized into different folders. Each folder contains the files related to a specific website page.
+The repository contains the Django project, frontend resources, templates, and supporting configuration files.
 
-```text
-Agerly/
-│
-├── Index/
-│   ├── index.html
-│   ├── style.css
-│   └── script.js
-│
-├── CarDetails_/
-│   ├── car-details.html
-│   ├── car-details.css
-│   └── car-detail.js
-│
-├── Booking/
-│   ├── Booking.html
-│   ├── Booking.css
-│   └── Booking.js
-│
-├── Payment/
-│   ├── Payment.html
-│   ├── Payment.css
-│   └── Payment.js
-│
-├── Cancellation/
-│   ├── Cancellation.html
-│   ├── Cancellation.css
-│   └── Cancellation.js
-│
-└── README.md
+Main folders currently visible in the `frontend` branch include:
+
+- `CarDetails_/`
+- `accounts/`
+- `agerly/`
+- `images/`
+- `static/`
+- `templates/`
+
+## 5. Local Setup Instructions
+
+### Prerequisites
+
+- Python 3.11
+- Git
+
+### Step 1: Clone the repository
+
+```bash
+git clone https://github.com/HebaMohamedAhmed/Agerly.git
 ```
 
-## 5. Testing
+### Step 2: Navigate to the project folder
 
-We check the main website features to make sure that:
+```bash
+cd Agerly
+```
 
-- Each page opens correctly.
-- Navigation between pages works.
-- Buttons respond correctly.
-- Users can move through the booking process.
-- The main website features work as expected.
+### Step 3: Create a virtual environment
 
-## 6. Version Control and Teamwork
+```bash
+python -m venv venv
+```
 
-We used Git and GitHub to organize our work as a team.
+### Step 4: Activate the virtual environment
 
-We created separate branches for different features so that team members could work on their assigned parts.
+**Windows:**
 
-We also used commits and Pull Requests to upload and review code changes.
+```bash
+venv\Scripts\activate
+```
 
-## 7. CI/CD and Deployment
+**macOS / Linux:**
 
-GitHub Actions was used to support the CI/CD workflow of the project.
+```bash
+source venv/bin/activate
+```
 
-The project also includes a deployment setup.
+### Step 5: Install dependencies
 
-**Live Website
+```bash
+pip install -r requirements.txt
+```
+
+### Step 6: Apply database migrations
+
+```bash
+python manage.py migrate
+```
+
+### Step 7: Start the development server
+
+```bash
+python manage.py runserver
+```
+
+Open the local development address displayed in the terminal in your browser.
+
+*Note: These are the basic Django setup steps. Any additional environment variables or database configuration required by the project must also be provided.*
+
+## 6. Version Control Workflow
+
+Git and GitHub are used to manage source code and track development changes.
+
+The project uses feature branches to organize work. Pull Requests are used to propose and review changes before merging them into the target branch.
+
+## 7. Continuous Integration
+
+GitHub Actions is used to automate Django system checks.
+
+The workflow runs:
+
+```bash
+python manage.py check
+```
+
+This checks the Django project configuration for common issues. It does not represent a complete automated test suite.
+
+## 8. Project Management Documentation
+
+The project documentation should include:
+
+- **Project Backlog:** A prioritized list of project features and tasks.
+- **Milestones:** Project stages, objectives, deliverables, and progress.
+- **Scrum Meeting Notes:** Records of team meetings, discussions, decisions, and action items.
+
+These documents should be maintained inside the GitHub repository.
+
+## 9. Deployment
+
+The application deployment is being prepared using Railway.
+
+**Live Application:** [Add the deployed application URL here]
+
+## 10. Repository
+
+[ Agerly – GitHub Repository ](https://github.com/HebaMohamedAhmed/Agerly)
+
+## 11. Team
+
+Developed collaboratively as an academic team project.
