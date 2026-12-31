@@ -1,0 +1,118 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings | Agerly</title>
+    <link rel="stylesheet" href="{% static 'css/car-details.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="{% url 'home' %}" class="logo">Ager<span>ly</span></a>
+    <a href="{% url 'home' %}" class="back-link">Browse Cars</a>
+</header>
+
+<main class="container">
+
+    <section class="page-heading">
+        <p class="eyebrow">YOUR ACCOUNT</p>
+        <h1>My <span>Bookings</span></h1>
+        <p>Manage your reservations and view your rental history.</p>
+    </section>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <section class="details-section">
+        <div class="details-heading">
+            <h2>Current Bookings</h2>
+        </div>
+
+        {% for booking in current_bookings %}
+            <div class="specs-grid">
+                <div class="spec-item">
+                    <label>Reference</label>
+                    <p>#{{ booking.id }}</p>
+                </div>
+                <div class="spec-item">
+                    <label>Car</label>
+                    <p>{{ booking.car.brand }} {{ booking.car.model }}</p>
+                </div>
+                <div class="spec-item">
+                    <label>Start</label>
+                    <p>{{ booking.start_date|date:"M d, Y H:i" }}</p>
+                </div>
+                <div class="spec-item">
+                    <label>End</label>
+                    <p>{{ booking.end_date|date:"M d, Y H:i" }}</p>
+                </div>
+                <div class="spec-item">
+                    <label>Rental Type</label>
+                    <p>{{ booking.rate_type }}</p>
+                </div>
+                <div class="spec-item">
+                    <label>Status</label>
+                    <p>{{ booking.status }}</p>
+                </div>
+            </div>
+
+            <p class="details-price">
+                ${{ booking.total_price }}
+                <small>Total Price</small>
+            </p>
+            <hr>
+        {% empty %}
+            <p>You don't have any current bookings.</p>
+        {% endfor %}
+    </section>
+
+    <section class="details-section">
+        <div class="details-heading">
+            <h2>Booking History</h2>
+        </div>
+
+        {% for booking in booking_history %}
+            <div class="specs-grid">
+                <div class="spec-item">
+                    <label>Reference</label>
+                    <p>#{{ booking.id }}</p>
+                </div>
+                <div class="spec-item">
+                    <label>Car</label>
+                    <p>{{ booking.car.brand }} {{ booking.car.model }}</p>
+                </div>
+                <div class="spec-item">
+                    <label>Rental Period</label>
+                    <p>{{ booking.start_date|date:"M d, Y" }} -
+                       {{ booking.end_date|date:"M d, Y" }}</p>
+                </div>
+                <div class="spec-item">
+                    <label>Status</label>
+                    <p>{{ booking.status }}</p>
+                </div>
+            </div>
+
+            <p class="details-price">
+                ${{ booking.total_price }}
+                <small>Total Price</small>
+            </p>
+            <hr>
+        {% empty %}
+            <p>Your booking history is empty.</p>
+        {% endfor %}
+    </section>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 Agerly. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

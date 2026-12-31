@@ -71,7 +71,7 @@ footer h2 span {
     background: #2878c7;
     color: white;
     padding: 11px 22px;
-    border-radius: 8px;
+    border-radius: 10px;
     font-size: 14px;
     font-weight: bold;
     transition: 0.3s;
@@ -130,7 +130,7 @@ footer h2 span {
     background: #2878c7;
     color: white;
     padding: 13px 27px;
-    border-radius: 9px;
+    border-radius: 10px;
     font-weight: bold;
     transition: 0.3s;
 }
@@ -177,10 +177,10 @@ footer h2 span {
 .hero-image {
     width: 100%;
     height: 330px;
-    object-fit: cover;
+    object-fit: contain;
     display: block;
     border-radius: 15px;
-    margin: 0;
+    background: white;
 }
 
 .image-label {
@@ -205,25 +205,145 @@ footer h2 span {
 ========================= */
 
 .cars-section {
-    padding: 75px 6%;
-    background: #f4f7fc;
+    width: 100%;
+    padding: 80px 4%;
 }
 
 .section-heading {
     text-align: center;
-    margin-bottom: 40px;
+    margin-bottom: 45px;
 }
 
-.section-heading h2,
-.about h2 {
+.section-heading h2 {
+    font-size: 36px;
     color: #102343;
-    font-size: 35px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
 }
 
 .section-heading span {
     color: #748197;
     font-size: 15px;
+}
+
+/* CARS GRID */
+
+.cars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(280px, 1fr));
+    gap: 30px;
+    width: 100%;
+    align-items: stretch;
+}
+
+/* CAR CARD */
+
+.car-card {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid #e9eef5;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(23, 43, 77, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.car-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(23, 43, 77, 0.11);
+}
+
+/* CAR IMAGE */
+
+.car-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+    padding: 18px;
+    background: #f7f9fc;
+}
+
+/* CARD INFORMATION */
+
+.car-info {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    gap: 8px;
+}
+
+.car-info h3 {
+    color: #172b4d;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 10px 0 2px;
+}
+
+.car-info p {
+    color: #7b8799;
+    font-size: 14px;
+    margin: 0;
+}
+
+.car-info strong {
+    display: block;
+    color: #2878c7;
+    font-size: 20px;
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+/* AVAILABILITY STATUS */
+
+.status {
+    display: inline-block;
+    width: fit-content;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status.available {
+    background: #e8f7ef;
+    color: #238653;
+}
+
+.status.unavailable {
+    background: #fff0ef;
+    color: #d9534f;
+}
+
+/* RENT BUTTON */
+
+.rent-btn {
+    width: 100%;
+    padding: 13px 18px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 10px;
+    background: #2457a7;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.rent-btn:hover:not(:disabled) {
+    background: #19427f;
+    transform: translateY(-2px);
+}
+
+.rent-btn:disabled {
+    background: #dce2eb;
+    color: #7b8798;
+    cursor: not-allowed;
 }
 
 /* =========================
@@ -233,7 +353,7 @@ footer h2 span {
 .filter-section {
     background: white;
     padding: 25px;
-    border-radius: 15px;
+    border-radius: 16px;
     margin-bottom: 35px;
     box-shadow: 0 5px 20px rgba(25, 50, 85, 0.06);
 }
@@ -253,7 +373,7 @@ footer h2 span {
 .filter-btn {
     padding: 11px 22px;
     border: 1px solid #d8e2ef;
-    border-radius: 8px;
+    border-radius: 10px;
     background: #f4f7fc;
     color: #344966;
     font-size: 14px;
@@ -277,109 +397,6 @@ footer h2 span {
     color: #748197;
     font-size: 13px;
     margin-top: 18px;
-}
-
-/* =========================
-   CARS GRID
-========================= */
-
-.cars-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 28px;
-}
-
-/* CAR CARD */
-
-.car-card {
-    background: white;
-    border-radius: 17px;
-    overflow: hidden;
-    box-shadow: 0 5px 20px rgba(25, 50, 85, 0.07);
-    border: 1px solid #e9eef6;
-    transition: transform 0.3s, box-shadow 0.3s;
-}
-
-.car-card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 12px 28px rgba(25, 50, 85, 0.13);
-}
-
-.car-card img {
-    width: 100%;
-    height: 205px;
-    object-fit: cover;
-    display: block;
-}
-
-.car-info {
-    padding: 20px;
-}
-
-.car-info h3 {
-    color: #172b4d;
-    font-size: 19px;
-    margin: 12px 0 6px;
-}
-
-.car-info p {
-    color: #7b8799;
-    font-size: 13px;
-    margin-bottom: 17px;
-}
-
-.car-info strong {
-    display: block;
-    color: #2878c7;
-    font-size: 19px;
-    margin-bottom: 17px;
-}
-
-/* =========================
-   AVAILABILITY STATUS
-========================= */
-
-.status {
-    display: inline-block;
-    padding: 5px 12px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: bold;
-}
-
-.status.available {
-    background: #e1f6e9;
-    color: #188448;
-}
-
-.status.unavailable {
-    background: #ffe7e7;
-    color: #cf3535;
-}
-
-/* RENT BUTTON */
-
-.rent-btn {
-    width: 100%;
-    padding: 12px;
-    border: none;
-    border-radius: 8px;
-    background: #102343;
-    color: white;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.rent-btn:hover:not(:disabled) {
-    background: #2878c7;
-}
-
-.rent-btn:disabled {
-    background: #d8dee8;
-    color: #798497;
-    cursor: not-allowed;
 }
 
 /* EMPTY MESSAGE */
@@ -446,32 +463,15 @@ footer p {
    TABLET SCREEN
 ========================= */
 
-@media (max-width: 900px) {
+@media (max-width: 992px) {
 
-    .navbar {
-        padding: 18px 4%;
-    }
-
-    .navbar nav {
-        gap: 15px;
-    }
-
-    .hero {
-        padding: 50px 5%;
+    .cars-grid {
+        grid-template-columns: repeat(2, minmax(250px, 1fr));
         gap: 25px;
-    }
-
-    .hero-image {
-        height: 270px;
     }
 
     .cars-section {
         padding: 60px 4%;
-    }
-
-    .cars-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 20px;
     }
 }
 
@@ -526,7 +526,8 @@ footer p {
     }
 
     .cars-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
     }
 
     .car-card img {

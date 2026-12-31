@@ -1,53 +1,153 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+﻿
 {% load static %}
+<!DOCTYPE html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DriveNow | Car Details</title>
+
+    <title>{{ car.brand }} {{ car.model }} | Agerly</title>
+
     <link rel="stylesheet" href="{% static 'css/car-details.css' %}">
-    <script src="{% static 'js/car-details.js' %}" defer></script>
 </head>
 
 <body>
 
     <header class="navbar">
-        <a href="../index.html" class="logo">Drive<span>Now</span></a>
-        <a href="../index.html" class="back-link">â† Back to Browse Cars</a>
+        <a href="{% url 'home' %}" class="logo">
+            Ager<span>ly</span>
+        </a>
+
+        <a href="{% url 'home' %}#cars" class="back-link">
+            &larr; Back to Browse Cars
+        </a>
     </header>
 
     <main class="container">
 
         <section class="page-heading">
             <p class="eyebrow">OUR COLLECTION</p>
-            <h1>Explore Our <span>Cars</span></h1>
-            <p>Find your perfect ride and explore all its details.</p>
+
+            <h1>
+                {{ car.brand }} <span>{{ car.model }}</span>
+            </h1>
+
+            <p>Explore the details of your selected vehicle.</p>
         </section>
 
-        <section class="filter-section">
-            <div class="filter-buttons">
-                <button class="filter-btn active" data-filter="all">All Cars</button>
-                <button class="filter-btn" data-filter="available">Available</button>
-                <button class="filter-btn" data-filter="unavailable">Not Available</button>
+        <section class="details-section">
+
+            <div class="details-heading">
+                <h2>Vehicle Details</h2>
             </div>
 
-            <p id="carsCount">Loading cars...</p>
-        </section>
+            <div class="details-layout">
 
-        <section id="carsGrid" class="cars-grid">
-            <!-- Cars will be displayed here using JavaScript -->
-        </section>
+                <div>
+                    <img
+                        src="{% static car.image %}"
+                        alt="{{ car.brand }} {{ car.model }}"
+                        class="details-image"
+                    >
+                </div>
 
-        <section id="carDetails" class="details-section" hidden>
-            <!-- Selected car details will appear here -->
+                <div class="details-content">
+
+                    <h3>{{ car.brand }} {{ car.model }}</h3>
+
+                    <p class="details-description">
+                        {% if car.description %}
+                            {{ car.description }}
+                        {% else %}
+                            Explore this {{ car.year }} {{ car.brand }}
+                            {{ car.model }} and enjoy a comfortable ride
+                            with Agerly.
+                        {% endif %}
+                    </p>
+
+                    <div class="car-top">
+                        {% if car.is_available %}
+                            <span class="status available">
+                                Available
+                            </span>
+                        {% else %}
+                            <span class="status unavailable">
+                                Not Available
+                            </span>
+                        {% endif %}
+                    </div>
+
+                    <div class="specs-grid">
+
+                        <div class="spec-item">
+                            <span>Year</span>
+                            <strong>{{ car.year }}</strong>
+                        </div>
+
+                        <div class="spec-item">
+                            <span>Color</span>
+                            <strong>{{ car.color|default:"Not specified" }}</strong>
+                        </div>
+
+                        <div class="spec-item">
+                            <span>Mileage</span>
+                            <strong>{{ car.mileage|default:"Not specified" }}</strong>
+                        </div>
+
+                        <div class="spec-item">
+                            <span>Fuel Type</span>
+                            <strong>{{ car.fuel_type }}</strong>
+                        </div>
+
+                        <div class="spec-item">
+                            <span>Transmission</span>
+                            <strong>{{ car.transmission }}</strong>
+                        </div>
+
+                        <div class="spec-item">
+                            <span>Seats</span>
+                            <strong>{{ car.seats }}</strong>
+                        </div>
+
+                    </div>
+
+                    <p class="details-price">
+                        ${{ car.price_per_day }}
+                        <small>/ Day</small>
+                    </p>
+
+                    <p class="details-price">
+                        ${{ car.price_per_hour }}
+                        <small>/ Hour</small>
+                    </p>
+
+                    {% if car.is_available %}
+    <div class="booking-note">
+        This car is currently available.
+        You can proceed to book it.
+    </div>
+
+            <a href="{% url 'create-booking' car.id %}" class="rent-btn">
+                Book This Car
+            </a>
+        {% else %}
+            <div class="booking-note unavailable-note">
+                This car is currently unavailable for booking.
+            </div>
+        {% endif %}
+                       
+
+                </div>
+
+            </div>
+
         </section>
 
     </main>
 
     <footer>
-        <p>Â© 2026 DriveNow. All Rights Reserved.</p>
+        <p>&copy; 2026 Agerly. All Rights Reserved.</p>
     </footer>
 
 </body>
 </html>
-

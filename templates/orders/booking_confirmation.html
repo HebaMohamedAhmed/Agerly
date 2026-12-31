@@ -1,0 +1,88 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Booking Confirmed | Agerly</title>
+
+    <link rel="stylesheet" href="{% static 'css/car-details.css' %}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="{% url 'home' %}" class="logo">
+            Ager<span>ly</span>
+        </a>
+    </header>
+
+    <main class="container">
+
+        <section class="page-heading">
+            <p class="eyebrow">RESERVATION SUCCESSFUL</p>
+            <h1>Booking <span>Created!</span></h1>
+            <p>Your reservation has been successfully submitted.</p>
+        </section>
+
+        <section class="details-section">
+
+            <div class="details-heading">
+                <h2>Booking Details</h2>
+            </div>
+
+            <div class="specs-grid">
+
+                <div class="spec-item">
+                    <label>Booking Reference</label>
+                    <p>#{{ booking.id }}</p>
+                </div>
+
+                <div class="spec-item">
+                    <label>Car</label>
+                    <p>{{ booking.car.brand }} {{ booking.car.model }}</p>
+                </div>
+
+                <div class="spec-item">
+                    <label>Start Date</label>
+                    <p>{{ booking.start_date|date:"M d, Y - H:i" }}</p>
+                </div>
+
+                <div class="spec-item">
+                    <label>End Date</label>
+                    <p>{{ booking.end_date|date:"M d, Y - H:i" }}</p>
+                </div>
+
+                <div class="spec-item">
+                    <label>Rental Type</label>
+                    <p>{{ booking.rate_type }}</p>
+                </div>
+
+                <div class="spec-item">
+                    <label>Booking Status</label>
+                    <p>{{ booking.status }}</p>
+                </div>
+
+            </div>
+
+            <p class="details-price">
+                ${{ booking.total_price }}
+                <small>Total Price</small>
+            </p>
+
+            <a href="{% url 'home' %}" class="rent-btn">
+                Back to Home
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Agerly. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

@@ -12,7 +12,10 @@
 
             <span>Welcome, {{ user.username }}</span>
 
-            <a href="/orders/">My Bookings</a>
+        <a href="{% url 'my-bookings' %}">
+                    <i class="fa-solid fa-calendar-check"></i>
+            My Bookings
+        </a>
 
             <form method="POST" action="{% url 'logout' %}">
                 {% csrf_token %}

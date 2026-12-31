@@ -54,7 +54,7 @@
 
         <div class="hero-stats">
             <div>
-                <strong>22+</strong>
+               <strong>{{ available_count }}</strong>
                 <span>Available Cars</span>
             </div>
 
@@ -109,278 +109,56 @@
         </div>
 
         <p class="cars-count" id="carsCount">
-            Showing 22 cars
+            Showing {{ cars|length }} cars
         </p>
 
     </div>
 
     <!-- CARS LIST -->
-    <div class="cars-grid" id="carsGrid">
+   <div class="cars-grid" id="carsGrid">
 
-        <!-- 1 -->
-        <div class="car-card" data-status="available">
-            <img src="{% static 'images/bmw.jpg' %}" alt="BMW 5 Series">
+    {% for car in cars %}
+
+        <div class="car-card"
+             data-status="{% if car.is_available %}available{% else %}unavailable{% endif %}">
+
+            <img src="{% static car.image %}"
+                 alt="{{ car.brand }} {{ car.model }}">
+
             <div class="car-info">
-                <span class="status available">Available</span>
-                <h3>BMW 5 Series</h3>
-                <p>Luxury Sedan Â· Automatic</p>
-                <strong>$120 / Day</strong>
-                <button class="rent-btn">Rent Now</button>
+
+                {% if car.is_available %}
+                    <span class="status available">Available</span>
+                {% else %}
+                    <span class="status unavailable">Not Available</span>
+                {% endif %}
+
+                <h3>{{ car.brand }} {{ car.model }}</h3>
+
+                <p>{{ car.fuel_type }} · {{ car.transmission }}</p>
+
+                <strong>${{ car.price_per_day }} / Day</strong>
+
+                {% if car.is_available %}
+                    <a href="{% url 'car-details' car.id %}" class="rent-btn">
+                        View Details
+                    </a>
+                {% else %}
+                    <button class="rent-btn" disabled>
+                        Unavailable
+                    </button>
+                {% endif %}
+
             </div>
         </div>
 
-        <!-- 2 -->
-        <div class="car-card" data-status="available">
-            <img src="{% static 'images/mercedes.jpg' %}" alt="Mercedes C-Class">
-            <div class="car-info">
-                <span class="status available">Available</span>
-                <h3>Mercedes C-Class</h3>
-                <p>Luxury Sedan Â· Automatic</p>
-                <strong>$130 / Day</strong>
-                <button class="rent-btn">Rent Now</button>
-            </div>
-        </div>
+    {% empty %}
 
-        <!-- 3 -->
-        <div class="car-card" data-status="unavailable">
-            <img src="{% static 'images/audi.jpg' %}" alt="Audi A6">
-            <div class="car-info">
-                <span class="status unavailable">Not Available</span>
-                <h3>Audi A6</h3>
-                <p>Luxury Sedan Â· Automatic</p>
-                <strong>$115 / Day</strong>
-                <button class="rent-btn" disabled>Unavailable</button>
-            </div>
-        </div>
+        <p class="empty-message">No cars are currently registered.</p>
 
-        <!-- 4 -->
-        <div class="car-card" data-status="available">
-            <img src="{% static 'images/toyota.jpg' %}" alt="Toyota Camry">
-            <div class="car-info">
-                <span class="status available">Available</span>
-                <h3>Toyota Camry</h3>
-                <p>Sedan Â· Automatic</p>
-                <strong>$75 / Day</strong>
-                <button class="rent-btn">Rent Now</button>
-            </div>
-        </div>
+    {% endfor %}
 
-        <!-- 5 -->
-        <div class="car-card" data-status="available">
-            <img src="{% static 'images/hyundai.jpg' %}" alt="Hyundai Elantra">
-            <div class="car-info">
-                <span class="status available">Available</span>
-                <h3>Hyundai Elantra</h3>
-                <p>Sedan Â· Automatic</p>
-                <strong>$60 / Day</strong>
-                <button class="rent-btn">Rent Now</button>
-            </div>
-        </div>
-
-        <!-- 6 -->
-        <div class="car-card" data-status="unavailable">
-            <img src="{% static 'images/kia.jpg' %}" alt="Kia Sportage">
-            <div class="car-info">
-                <span class="status unavailable">Not Available</span>
-                <h3>Kia Sportage</h3>
-                <p>SUV Â· Automatic</p>
-                <strong>$85 / Day</strong>
-                <button class="rent-btn" disabled>Unavailable</button>
-            </div>
-        </div>
-
-        <!-- 7 -->
-        <div class="car-card" data-status="available">
-            <img src="{% static 'images/nissan.jpg' %}" alt="Nissan Sunny">
-            <div class="car-info">
-                <span class="status available">Available</span>
-                <h3>Nissan Sunny</h3>
-                <p>Sedan Â· Automatic</p>
-                <strong>$45 / Day</strong>
-                <button class="rent-btn">Rent Now</button>
-            </div>
-        </div>
-
-        <!-- 8 -->
-        <div class="car-card" data-status="available">
-            <img src="{% static 'images/jeep.jpg' %}" alt="Jeep Wrangler">
-            <div class="car-info">
-                <span class="status available">Available</span>
-                <h3>Jeep Wrangler</h3>
-                <p>Off-Road SUV Â· Automatic</p>
-                <strong>$140 / Day</strong>
-                <button class="rent-btn">Rent Now</button>
-            </div>
-        </div>
-
-        <!-- 9 -->
-        <div class="car-card" data-status="unavailable">
-            <img src="{% static 'images/range-rover.jpg' %}" alt="Range Rover Sport">
-            <div class="car-info">
-                <span class="status unavailable">Not Available</span>
-                <h3>Range Rover Sport</h3>
-                <p>Luxury SUV Â· Automatic</p>
-                <strong>$180 / Day</strong>
-                <button class="rent-btn" disabled>Unavailable</button>
-            </div>
-        </div>
-
-        <!-- 10 -->
-        <div class="car-card" data-status="available">
-            <img src="{% static 'images/porsche.jpg' %}" alt="Porsche 911">
-            <div class="car-info">
-                <span class="status available">Available</span>
-                <h3>Porsche 911</h3>
-                <p>Sports Car Â· Automatic</p>
-                <strong>$250 / Day</strong>
-                <button class="rent-btn">Rent Now</button>
-            </div>
-        </div>
-
-        <!-- 11 -->
-        <div class="car-card" data-status="available">
-            <img src="{% static 'images/tesla.jpg' %}" alt="Tesla Model 3">
-            <div class="car-info">
-                <span class="status available">Available</span>
-                <h3>Tesla Model 3</h3>
-                <p>Electric Sedan Â· Automatic</p>
-                <strong>$110 / Day</strong>
-                <button class="rent-btn">Rent Now</button>
-            </div>
-        </div>
-
-        <!-- 12 -->
-        <div class="car-card" data-status="available">
-            <img src="{% static 'images/volkswagen.jpg' %}" alt="Volkswagen Golf">
-            <div class="car-info">
-                <span class="status available">Available</span>
-                <h3>Volkswagen Golf</h3>
-                <p>Hatchback Â· Automatic</p>
-                <strong>$65 / Day</strong>
-                <button class="rent-btn">Rent Now</button>
-            </div>
-        </div>
-
-        <!-- 13 -->
-        <div class="car-card" data-status="unavailable">
-            <img src="{% static 'images/honda.jpg' %}" alt="Honda Civic">
-            <div class="car-info">
-                <span class="status unavailable">Not Available</span>
-                <h3>Honda Civic</h3>
-                <p>Sedan Â· Automatic</p>
-                <strong>$70 / Day</strong>
-                <button class="rent-btn" disabled>Unavailable</button>
-            </div>
-        </div>
-
-        <!-- 14 -->
-        <div class="car-card" data-status="available">
-            <img src="{% static 'images/mazda.jpg' %}" alt="Mazda CX-5">
-            <div class="car-info">
-                <span class="status available">Available</span>
-                <h3>Mazda CX-5</h3>
-                <p>SUV Â· Automatic</p>
-                <strong>$90 / Day</strong>
-                <button class="rent-btn">Rent Now</button>
-            </div>
-        </div>
-
-        <!-- 15 -->
-        <div class="car-card" data-status="available">
-            <img src="{% static 'images/ford.jpg' %}" alt="Ford Mustang">
-            <div class="car-info">
-                <span class="status available">Available</span>
-                <h3>Ford Mustang</h3>
-                <p>Sports Car Â· Automatic</p>
-                <strong>$160 / Day</strong>
-                <button class="rent-btn">Rent Now</button>
-            </div>
-        </div>
-
-        <!-- 16 -->
-        <div class="car-card" data-status="unavailable">
-            <img src="{% static 'images/chevrolet.jpg' %}" alt="Chevrolet Camaro">
-            <div class="car-info">
-                <span class="status unavailable">Not Available</span>
-                <h3>Chevrolet Camaro</h3>
-                <p>Sports Car Â· Automatic</p>
-                <strong>$150 / Day</strong>
-                <button class="rent-btn" disabled>Unavailable</button>
-            </div>
-        </div>
-
-        <!-- 17 -->
-        <div class="car-card" data-status="available">
-            <img src="{% static 'images/lexus.jpg' %}" alt="Lexus ES">
-            <div class="car-info">
-                <span class="status available">Available</span>
-                <h3>Lexus ES</h3>
-                <p>Luxury Sedan Â· Automatic</p>
-                <strong>$125 / Day</strong>
-                <button class="rent-btn">Rent Now</button>
-            </div>
-        </div>
-
-        <!-- 18 -->
-        <div class="car-card" data-status="available">
-            <img src="{% static 'images/skoda.jpg' %}" alt="Skoda Octavia">
-            <div class="car-info">
-                <span class="status available">Available</span>
-                <h3>Skoda Octavia</h3>
-                <p>Sedan Â· Automatic</p>
-                <strong>$68 / Day</strong>
-                <button class="rent-btn">Rent Now</button>
-            </div>
-        </div>
-
-        <!-- 19 -->
-        <div class="car-card" data-status="available">
-            <img src="{% static 'images/mitsubishi.jpg' %}" alt="Mitsubishi Outlander">
-            <div class="car-info">
-                <span class="status available">Available</span>
-                <h3>Mitsubishi Outlander</h3>
-                <p>SUV Â· Automatic</p>
-                <strong>$88 / Day</strong>
-                <button class="rent-btn">Rent Now</button>
-            </div>
-        </div>
-
-        <!-- 20 -->
-        <div class="car-card" data-status="unavailable">
-            <img src="{% static 'images/volvo.jpg' %}" alt="Volvo XC60">
-            <div class="car-info">
-                <span class="status unavailable">Not Available</span>
-                <h3>Volvo XC60</h3>
-                <p>Luxury SUV Â· Automatic</p>
-                <strong>$135 / Day</strong>
-                <button class="rent-btn" disabled>Unavailable</button>
-            </div>
-        </div>
-
-        <!-- 21 -->
-        <div class="car-card" data-status="available">
-            <img src="{% static 'images/peugeot.jpg' %}" alt="Peugeot 3008">
-            <div class="car-info">
-                <span class="status available">Available</span>
-                <h3>Peugeot 3008</h3>
-                <p>SUV Â· Automatic</p>
-                <strong>$82 / Day</strong>
-                <button class="rent-btn">Rent Now</button>
-            </div>
-        </div>
-
-        <!-- 22 -->
-        <div class="car-card" data-status="unavailable">
-            <img src="{% static 'images/suzuki.jpg' %}" alt="Suzuki Swift">
-            <div class="car-info">
-                <span class="status unavailable">Not Available</span>
-                <h3>Suzuki Swift</h3>
-                <p>Hatchback Â· Automatic</p>
-                <strong>$50 / Day</strong>
-                <button class="rent-btn" disabled>Unavailable</button>
-            </div>
-        </div>
-
+</div>
     </div>
 
     <p class="empty-message" id="emptyMessage" hidden>

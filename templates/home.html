@@ -5,6 +5,8 @@
 <html lang="en">
 
 <head>
+    <link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -15,10 +17,9 @@
 
 <body>
 
-    {% include 'navbar.html' %}
 
     <!-- HERO SECTION -->
-
+  
     <section class="hero">
 
         <div class="hero-content">
@@ -38,15 +39,22 @@
 
             <div class="hero-buttons">
 
-                <a href="/cars/" class="primary-button">
-                    Explore Cars
-                </a>
+    <a href="/cars/" class="primary-button">
+        Explore Cars
+    </a>
 
-                <a href="#features" class="secondary-button">
-                    Discover Agerly
-                </a>
+    {% if user.is_authenticated %}
+        <a href="{% url 'my-bookings' %}" class="secondary-button">
+            <i class="fas fa-calendar-check"></i>
+            My Bookings
+        </a>
+    {% endif %}
 
-            </div>
+    <a href="#features" class="secondary-button">
+        Discover Agerly
+    </a>
+
+</div>
 
         </div>
 

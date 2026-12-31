@@ -353,3 +353,35 @@ footer {
         align-items: flex-start;
     }
 }
+.details-image {
+    object-fit: contain;
+    padding: 12px;
+    background: #f5f7fb;
+}
+
+.details-price + .details-price {
+    margin-top: 8px;
+}
+
+.car-top {
+    justify-content: flex-start;
+}
+.rent-btn {
+    display: inline-block;
+    padding: 14px 30px;
+    background-color: #172b4d;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.rent-btn:hover {
+    background-color: #244675;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
