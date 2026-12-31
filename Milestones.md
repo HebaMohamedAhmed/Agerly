@@ -1,113 +1,161 @@
-# DriveNow – Project Milestones
+# Agerly – Project Milestones
 
-## Introduction
-
-Milestones are the main stages of our project. We divided the work into different milestones to organize the development process and follow our progress.
-
-Each milestone represents a group of tasks that we planned to complete during a specific period.
-
-The project milestones include project setup, frontend development, authentication, backend development, documentation, and finally CI/CD and deployment.
+This document describes the main milestones of the Agerly Car Rental System, including the objectives, tasks, deliverables, and progress of each development phase.
 
 ---
 
-## Milestone 1: Project Setup
+## Milestone 1: Project Planning and Requirements Analysis
 
-**Duration:** November 1 – November 5, 2026
+**Objective:** Define the project scope and identify the requirements of the car rental system.
+
+**Tasks:**
+- Define the project idea and objectives.
+- Identify the target users.
+- Gather and document the functional requirements.
+- Identify the main system features.
+- Divide responsibilities between team members.
+- Create the initial Project Backlog.
+
+**Deliverables:**
+- Project requirements.
+- Project Backlog.
+- Initial project plan.
 
 **Status:** Completed
 
-**Goal:** Prepare the project and organize the work between the two team members.
-
-**Tasks:**
-- [x] Create the project repository on GitHub.
-- [x] Organize the project files.
-- [x] Divide the tasks between the two team members.
-- [x] Prepare the project structure.
-
 ---
 
-## Milestone 2: Frontend Development
+## Milestone 2: System Design and Architecture
 
-**Duration:** November 6 – November 20, 2026
+**Objective:** Plan the system structure and how its components interact.
+
+**Tasks:**
+- Design the system architecture.
+- Identify the main system components.
+- Design the required database structure.
+- Prepare the system diagrams.
+- Define the relationships between the main entities.
+- Design the user interface structure.
+
+**Deliverables:**
+- System design diagrams.
+- Database design.
+- User interface design.
 
 **Status:** Completed
 
-**Goal:** Develop the main pages of the DriveNow car rental website.
-
-**Tasks:**
-- [x] Create the Home Page.
-- [x] Create the Car Details Page.
-- [x] Create the Booking Page.
-- [x] Create the Payment Page.
-- [x] Create the Cancellation Page.
-- [x] Work on the design and layout of the pages.
-
 ---
 
-## Milestone 3: Authentication
+## Milestone 3: Frontend Development
 
-**Duration:** November 15 – November 24, 2026
+**Objective:** Develop the user-facing pages and interfaces of the application.
+
+**Tasks:**
+- Develop the Home page.
+- Develop the Car Details page.
+- Develop the Authentication pages.
+- Develop the Booking page.
+- Develop the Payment interface.
+- Develop the Cancellation page.
+- Apply CSS styling and JavaScript interactions.
+
+**Deliverables:**
+- Frontend pages.
+- CSS stylesheets.
+- JavaScript functionality.
 
 **Status:** Completed
 
-**Goal:** Add the user registration and login pages.
+---
+
+## Milestone 4: Backend Development and Authentication
+
+**Objective:** Set up the backend and implement the server-side functionality.
 
 **Tasks:**
-- [x] Develop the Register page.
-- [x] Develop the Login page.
-- [x] Organize the authentication-related files.
+- Set up the Django project.
+- Organize backend applications.
+- Configure the required dependencies.
+- Implement authentication functionality.
+- Configure database settings.
+- Prepare the backend structure for application functionality.
+
+**Deliverables:**
+- Django backend project.
+- Authentication functionality.
+- Backend configuration.
+
+**Status:** Completed
 
 ---
 
-## Milestone 4: Backend Development
+## Milestone 5: Version Control and Team Collaboration
 
-**Duration:** November 21 – December 5, 2026
-
-**Status:** Completed – Confirm that all listed tasks were completed.
-
-**Goal:** Prepare the backend part of the project using Python and Django.
+**Objective:** Organize team development and manage code changes using Git and GitHub.
 
 **Tasks:**
-- [x] Prepare the Django project.
-- [x] Organize the backend files.
-- [x] Work on the backend project structure.
+- Create dedicated branches for project features.
+- Work on features independently.
+- Push changes to GitHub.
+- Create Pull Requests for completed features.
+- Review and merge changes.
+- Maintain the integration branch.
+
+**Deliverables:**
+- Feature branches.
+- Pull Requests.
+- Integrated project code.
+
+**Status:** Completed
 
 ---
 
-## Milestone 5: Project Documentation
+## Milestone 6: Continuous Integration and Deployment
 
-**Duration:** December 6 – December 20, 2026
+**Objective:** Automate project checks and make the application accessible online.
+
+**Tasks:**
+- Configure GitHub Actions.
+- Set up the Python environment in the workflow.
+- Install project dependencies.
+- Run Django system checks automatically.
+- Configure application deployment.
+- Verify the deployed application.
+
+**Deliverables:**
+- GitHub Actions workflow.
+- Automated Django checks.
+- Deployed application.
+
+**Status:** Completed
+
+---
+
+## Milestone 7: Documentation and Final Project Review
+
+**Objective:** Complete project documentation and prepare the application for final submission.
+
+**Tasks:**
+- Prepare the project README.
+- Document local installation and setup instructions.
+- Add the live application URL.
+- Maintain the Project Backlog.
+- Document Scrum meetings.
+- Review project milestones.
+- Verify Pull Requests and merge status.
+- Perform a final review of the application.
+
+**Deliverables:**
+- README.md.
+- PROJECT BACKLOG.md.
+- Scrum meeting notes.
+- Updated milestone documentation.
+- Final project version.
 
 **Status:** In Progress
 
-**Goal:** Document the project and explain its structure, features, and development stages.
-
-**Tasks:**
-- [x] Create the Project Backlog.
-- [x] Prepare the README file.
-- [x] Document the project milestones.
-- [x ] Prepare Scrum Meeting Notes.
-- [ x] Review the project documentation.
-
 ---
 
-## Milestone 6: CI/CD and Deployment
+## Final Project Status
 
-**Duration:** December 21 – December 30, 2026
-
-**Status:** Completed
-
-**Goal:** Prepare the CI/CD workflow and deployment process.
-
-**Tasks:**
-- [x] Set up GitHub Actions.
-- [x] Prepare the CI/CD workflow.
-- [x] Work on the project deployment.
-
----
-
-## Final Project Progress
-
-The project was divided into six main milestones to make the work organized and easier to follow.
-
-The team worked on the frontend pages, authentication, backend preparation, and project documentation. The final stage focused on CI/CD and deployment.
+The main development phases have been completed. The project is currently in its final review and documentation stage, including verification of the deployment, repository organization, and project deliverables.
